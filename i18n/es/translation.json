@@ -391,7 +391,9 @@
         "title": "Robot",
         "engineering_notebook": "Cuaderno de la ingeniería",
         "robot_reveal": "Robot revelar",
-        "photos": "Fotos"
+        "photos": "Fotos",
+        "robot_gif": "Robot GIF",
+        "robot_gif_credit": "Robot GIF: FTCVideos.org"
       }
     },
 

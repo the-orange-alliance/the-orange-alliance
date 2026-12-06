@@ -535,7 +535,9 @@
         "title": "Robot",
         "engineering_notebook": "Engineering Notebook",
         "robot_reveal": "Robot Reveal",
-        "photos": "Photos"
+        "photos": "Photos",
+        "robot_gif": "Robot GIF",
+        "robot_gif_credit": "Robot GIF: FTCVideos.org"
       }
     },
     "teams": {

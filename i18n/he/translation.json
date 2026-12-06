@@ -392,7 +392,9 @@
         "title": "רובוט",
         "engineering_notebook": "מחברת הנדסה",
         "robot_reveal": "רובוט רוויל",
-        "photos": "תמונות"
+        "photos": "תמונות",
+        "robot_gif": "Robot GIF",
+        "robot_gif_credit": "Robot GIF: FTCVideos.org"
       }
     },
 

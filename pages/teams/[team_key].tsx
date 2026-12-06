@@ -75,17 +75,28 @@ const TeamPage: NextPage<IRawTeamProps> = props => {
   // The robot GIF FTCVideos.org made of this team in the selected season, if any.
   useEffect(() => {
     setRobot(null);
+    let current = true;
     const controller = new AbortController();
     fetchFTCVideosRobot(
       selectedSeason?.seasonKey ?? CURRENT_SEASON,
       team.teamNumber,
       controller.signal
-    ).then(setRobot);
-    return () => controller.abort();
+    ).then(data => {
+      if (current) setRobot(data);
+    });
+    return () => {
+      current = false;
+      controller.abort();
+    };
   }, [selectedSeason?.seasonKey, team.teamNumber]);
 
   const hasRobotTab = !!(github || reveal || cad || notebook || images.length > 0 || robot);
   const shownTab = hasRobotTab ? tab : 0;
+
+  // The Robot tab is gone (season change): go back to event results so it does not reopen later.
+  useEffect(() => {
+    if (!hasRobotTab) setTab(0);
+  }, [hasRobotTab]);
 
   const pushNewFilter = (season: Season) => {
     setFetching(true);
@@ -205,7 +216,7 @@ const TeamPage: NextPage<IRawTeamProps> = props => {
             {/* Nav Tabs */}
             {hasRobotTab && (
               <Tabs
-                value={tab}
+                value={shownTab}
                 onChange={(e, val) => setTab(val)}
                 variant="fullWidth"
                 scrollButtons="auto"
@@ -356,14 +367,13 @@ const TeamPage: NextPage<IRawTeamProps> = props => {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={robot.gif}
-                        alt={`Robot of team ${team.teamNumber}`}
+                        alt={t('pages.team.robot_profile.robot_gif')}
                         style={{ maxWidth: '100%', height: 'auto' }}
                       />
                     </Link>
                     <Typography variant="body2" color="text.secondary">
-                      Robot GIF from{' '}
                       <Link href={robot.pageUrl} target="_blank" rel="noopener noreferrer">
-                        FTCVideos.org
+                        {t('pages.team.robot_profile.robot_gif_credit')}
                       </Link>
                     </Typography>
                   </Box>

@@ -391,7 +391,9 @@
         "title": "机器人",
         "engineering_notebook": "工程笔记",
         "robot_reveal": "机器人揭露",
-        "photos": "照片"
+        "photos": "照片",
+        "robot_gif": "Robot GIF",
+        "robot_gif_credit": "Robot GIF: FTCVideos.org"
       }
     },
 
