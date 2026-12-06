@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  Alert,
   Autocomplete,
   Box,
   Button,
   Checkbox,
   Chip,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   Divider,
   FormControlLabel,
   FormGroup,
@@ -40,6 +45,10 @@ const SCOPES = [
   'event_info'
 ] as const;
 
+// Data that syncs from the FIRST API for an event with a FIRST event code.
+// Requests for these scopes on such an event are rejected; only match videos are granted.
+const SYNCED_SCOPES: readonly string[] = SCOPES.filter(s => s !== 'match_video');
+
 const STATUS_COLOR: Record<WriteKeyStatus, 'warning' | 'success' | 'default' | 'error'> = {
   pending: 'warning',
   active: 'success',
@@ -67,6 +76,7 @@ const WriteKeysCard = () => {
   const [scopes, setScopes] = useState<string[]>(['match_video']);
   const [purpose, setPurpose] = useState('');
   const [sending, setSending] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -86,6 +96,15 @@ const WriteKeysCard = () => {
 
   if (!user) return null;
 
+  const synced = event?.firstEventCode ? scopes.filter(s => SYNCED_SCOPES.includes(s)) : [];
+
+  const close = () => {
+    setOpen(false);
+    setEvent(null);
+    setScopes(['match_video']);
+    setPurpose('');
+  };
+
   const toggleScope = (scope: string) =>
     setScopes(s => (s.includes(scope) ? s.filter(x => x !== scope) : [...s, scope]));
 
@@ -95,8 +114,7 @@ const WriteKeysCard = () => {
     requestWriteKey(event.eventKey, scopes, purpose)
       .then(key => {
         setKeys(k => [key, ...(k ?? [])]);
-        setEvent(null);
-        setPurpose('');
+        close();
       })
       .catch(err => toast.error(err.message))
       .finally(() => setSending(false));
@@ -105,7 +123,11 @@ const WriteKeysCard = () => {
   const copy = (value: string) =>
     navigator.clipboard
       .writeText(value)
-      .then(() => toast.success(t('pages.account.write_keys.copied')));
+      .then(() => toast.success(t('pages.account.write_keys.copied')))
+      .catch(err => {
+        console.error('[write-keys] copy failed', err);
+        toast.error(`Copy failed: ${err?.message ?? err}`);
+      });
 
   return (
     <SideCard title="pages.account.write_keys.title">
@@ -160,61 +182,82 @@ const WriteKeysCard = () => {
         </Stack>
       )}
 
-      <Typography fontWeight={500} mt={3} mb={1}>
-        {t('pages.account.write_keys.request')}
-      </Typography>
-      <Autocomplete
-        options={options}
-        value={event}
-        onChange={(_, value) => setEvent(value)}
-        getOptionLabel={e => `${e.eventName} (${e.eventKey})`}
-        isOptionEqualToValue={(a, b) => a.eventKey === b.eventKey}
-        renderInput={params => (
-          <TextField {...params} label={t('pages.account.write_keys.event')} size="small" />
-        )}
-      />
-      <FormGroup sx={{ mt: 1 }}>
-        {SCOPES.map(scope => (
-          <FormControlLabel
-            key={scope}
-            control={
-              <Checkbox
-                size="small"
-                checked={scopes.includes(scope)}
-                onChange={() => toggleScope(scope)}
-              />
-            }
-            label={t(`pages.account.write_keys.scopes.${scope}`)}
-          />
-        ))}
-      </FormGroup>
-      <TextField
-        fullWidth
-        size="small"
-        sx={{ mt: 1 }}
-        label={t('pages.account.write_keys.purpose')}
-        value={purpose}
-        inputProps={{ maxLength: 300 }}
-        onChange={e => setPurpose(e.target.value)}
-      />
-      <Button
-        fullWidth
-        variant="contained"
-        sx={{ mt: 2 }}
-        disabled={!event || scopes.length === 0 || sending}
-        onClick={submit}
-      >
+      <Button fullWidth variant="outlined" sx={{ mt: 3 }} onClick={() => setOpen(true)}>
         {t('pages.account.write_keys.request')}
       </Button>
+      <Typography variant="body2" color="text.secondary" mt={1}>
+        {t('pages.account.write_keys.request_help')}
+      </Typography>
+
+      <Dialog open={open} onClose={close} fullWidth maxWidth="sm">
+        <DialogTitle>{t('pages.account.write_keys.request')}</DialogTitle>
+        <DialogContent>
+          <Autocomplete
+            sx={{ mt: 1 }}
+            options={options}
+            value={event}
+            onChange={(_, value) => setEvent(value)}
+            getOptionLabel={e => `${e.eventName} (${e.eventKey})`}
+            isOptionEqualToValue={(a, b) => a.eventKey === b.eventKey}
+            renderInput={params => (
+              <TextField {...params} label={t('pages.account.write_keys.event')} size="small" />
+            )}
+          />
+          <FormGroup sx={{ mt: 1 }}>
+            {SCOPES.map(scope => (
+              <FormControlLabel
+                key={scope}
+                control={
+                  <Checkbox
+                    size="small"
+                    checked={scopes.includes(scope)}
+                    onChange={() => toggleScope(scope)}
+                  />
+                }
+                label={t(`pages.account.write_keys.scopes.${scope}`)}
+              />
+            ))}
+          </FormGroup>
+          {synced.length > 0 && (
+            <Alert severity="warning" role="alert" sx={{ mt: 1 }}>
+              {t('pages.account.write_keys.likely_rejected').replace(
+                '{{ scopes }}',
+                synced.map(s => t(`pages.account.write_keys.scopes.${s}`)).join(', ')
+              )}
+            </Alert>
+          )}
+          <TextField
+            fullWidth
+            size="small"
+            sx={{ mt: 2 }}
+            label={t('pages.account.write_keys.purpose')}
+            value={purpose}
+            inputProps={{ maxLength: 300 }}
+            onChange={e => setPurpose(e.target.value)}
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={close}>{t('pages.account.write_keys.cancel')}</Button>
+          <Button
+            variant="contained"
+            disabled={!event || scopes.length === 0 || sending}
+            onClick={submit}
+          >
+            {t('pages.account.write_keys.submit')}
+          </Button>
+        </DialogActions>
+      </Dialog>
       <style jsx>{`
         .write-key {
-          display: inline-block;
+          display: block;
+          flex: 1;
           min-width: 0;
           color: #2563eb;
           background: #eff6ff;
           line-height: 1.2;
-          overflow-wrap: anywhere;
-          padding: 0.25rem 0.5rem;
+          white-space: nowrap;
+          overflow-x: auto;
+          padding: 0.5rem;
           border-radius: 0.5rem;
         }
       `}</style>

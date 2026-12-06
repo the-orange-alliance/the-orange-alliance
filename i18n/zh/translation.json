@@ -102,12 +102,18 @@
         "no_key": "你没有持有任何API密钥",
         "generate_key": "生成密钥",
         "generating_key": "正在生成API密钥...",
-        "docs": "你可以参考我们完整的API文档"
+        "docs": "你可以参考我们完整的API文档",
+        "copy": "Copy",
+        "copied": "Copied"
       },
       "write_keys": {
         "title": "Write keys",
         "empty": "No write keys",
-        "request": "Request key",
+        "request": "Request Write Key",
+        "request_help": "For writing data to an event, such as match video links or results.",
+        "submit": "Request",
+        "cancel": "Cancel",
+        "likely_rejected": "Likely rejected: {{ scopes }} for this event sync from the FIRST API. Only Match videos is approved.",
         "event": "Event",
         "purpose": "Purpose",
         "copy": "Copy",

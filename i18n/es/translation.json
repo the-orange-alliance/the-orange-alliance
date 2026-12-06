@@ -102,12 +102,18 @@
         "no_key": "Usted no tiene ninguna clave existente",
         "generate_key": "Generar una clave de API",
         "generating_key": "Generando una clave API...",
-        "docs": "Puede ver nuestros documentación completa de API en"
+        "docs": "Puede ver nuestros documentación completa de API en",
+        "copy": "Copy",
+        "copied": "Copied"
       },
       "write_keys": {
         "title": "Write keys",
         "empty": "No write keys",
-        "request": "Request key",
+        "request": "Request Write Key",
+        "request_help": "For writing data to an event, such as match video links or results.",
+        "submit": "Request",
+        "cancel": "Cancel",
+        "likely_rejected": "Likely rejected: {{ scopes }} for this event sync from the FIRST API. Only Match videos is approved.",
         "event": "Event",
         "purpose": "Purpose",
         "copy": "Copy",

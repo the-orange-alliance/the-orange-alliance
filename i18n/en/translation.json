@@ -106,16 +106,18 @@
       "api_card": {
         "title": "API Token",
         "description": "Build your own apps with the TOA API.",
-        "your_key": "Your API Key:",
+        "your_key": "Read API Key",
         "no_key": "You don't have any existing key",
         "generate_key": "Generate a key",
         "generating_key": "Your API key is being generated, please check back in a few seconds...",
-        "docs": "You can check out our full API Documentation"
+        "docs": "You can check out our full API Documentation",
+        "copy": "Copy",
+        "copied": "Copied"
       },
       "write_keys": {
         "title": "Write keys",
         "empty": "No write keys",
-        "request": "Request key",
+        "request": "Request Write Key",
         "event": "Event",
         "purpose": "Purpose",
         "copy": "Copy",
@@ -136,7 +138,11 @@
           "event_teams": "Teams",
           "event_media": "Media and streams",
           "event_info": "Event info"
-        }
+        },
+        "request_help": "For writing data to an event, such as match video links or results.",
+        "submit": "Request",
+        "cancel": "Cancel",
+        "likely_rejected": "Likely rejected: {{ scopes }} for this event sync from the FIRST API. Only Match videos is approved."
       },
       "account_settings": "Account Settings",
       "reset_password": "Reset Password",
