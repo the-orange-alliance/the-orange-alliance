@@ -495,6 +495,10 @@
       "match_key": "Match Key",
       "scheduled_time": "Scheduled Time",
       "no_video": "No video available",
+      "video_ftcvideos": "FTCVideos",
+      "video_first": "FIRST",
+      "video_fim": "FiM",
+      "video_other": "Video",
       "add_one": "Add one"
     },
     "streams": {

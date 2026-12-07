@@ -358,6 +358,10 @@
       "match_key": "比赛密钥",
       "scheduled_time": "计划的时间",
       "no_video": "无视频",
+      "video_ftcvideos": "FTCVideos",
+      "video_first": "FIRST",
+      "video_fim": "FiM",
+      "video_other": "Video",
       "add_one": "添加"
     },
 

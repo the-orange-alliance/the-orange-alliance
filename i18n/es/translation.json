@@ -358,6 +358,10 @@
       "match_key": "Clave de partido",
       "scheduled_time": "Hora programada",
       "no_video": "No hay vídeo disponible",
+      "video_ftcvideos": "FTCVideos",
+      "video_first": "FIRST",
+      "video_fim": "FiM",
+      "video_other": "Video",
       "add_one": "Añadir una"
     },
 

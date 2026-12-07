@@ -359,6 +359,10 @@
       "match_key": "קוד מקצה",
       "scheduled_time": "מועד מתוכנן",
       "no_video": "אין סרטון זמין",
+      "video_ftcvideos": "FTCVideos",
+      "video_first": "FIRST",
+      "video_fim": "FiM",
+      "video_other": "Video",
       "add_one": "הוסף אחד"
     },
 

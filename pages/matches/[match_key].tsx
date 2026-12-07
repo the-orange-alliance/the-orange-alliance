@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { GetServerSideProps, NextPage } from 'next';
 import NextLink from 'next/link';
 import {
@@ -9,6 +10,8 @@ import {
   Grid,
   Link,
   Stack,
+  Tab,
+  Tabs,
   Typography
 } from '@mui/material';
 import { PlayCircleOutline, QueryBuilder } from '@mui/icons-material';
@@ -20,12 +23,14 @@ import MatchDetailsCard from '@/components/pages/match/match-details-card';
 import SEO from '@/components/seo';
 import { Event, Match } from '@the-orange-alliance/api/lib/cjs/models';
 import { createOpengraphImageUrl } from '@/lib/opengraph';
-import { parseYouTubeUrl, youTubeEmbedUrl } from '@/lib/utils/youtube';
+import { matchVideoLabels, youTubeEmbedUrl } from '@/lib/utils/youtube';
 
 const MatchPage: NextPage<IRawMatchProps> = props => {
-  const { match, ogImage } = useMatchData(props);
+  const { match, videos, ogImage } = useMatchData(props);
   const t = useTranslate();
-  const video = parseYouTubeUrl(match.videoURL);
+  const [selectedUrl, setSelectedUrl] = useState<string | null>(null);
+  const selected = videos.find(v => v.url === selectedUrl) ?? videos[0];
+  const video = selected?.youtube ?? null;
 
   return (
     <>
@@ -71,11 +76,11 @@ const MatchPage: NextPage<IRawMatchProps> = props => {
                       {t('pages.match.scheduled_time')}: {readableDate(match.scheduledTime)}
                     </Typography>
                   )}
-                {match.videoURL ? (
+                {selected ? (
                   <Stack direction="row" spacing={1} alignItems="center" mb={2}>
                     <PlayCircleOutline sx={{ fontSize: '1em' }} />
                     <Link
-                      href={match.videoURL}
+                      href={selected.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       color="secondary"
@@ -106,6 +111,20 @@ const MatchPage: NextPage<IRawMatchProps> = props => {
               md: 8
             }}
           >
+            {videos.length > 1 && (
+              <Tabs
+                value={selected.url}
+                onChange={(e, url: string) => setSelectedUrl(url)}
+                variant="scrollable"
+                scrollButtons="auto"
+                allowScrollButtonsMobile
+                sx={{ mb: 1 }}
+              >
+                {matchVideoLabels(videos, t).map((label, i) => (
+                  <Tab key={videos[i].url} value={videos[i].url} label={label} />
+                ))}
+              </Tabs>
+            )}
             {video && (
               <Card sx={{ mb: 2 }}>
                 <Box sx={{ position: 'relative', width: '100%', aspectRatio: '16 / 9' }}>
