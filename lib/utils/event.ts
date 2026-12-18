@@ -99,3 +99,32 @@ export class EventSorter {
     return items;
   }
 }
+
+//#region Division names
+export type RawFetch = { fetch(url: string): Promise<string> };
+
+// An event row as the API sends it. The Event model drops parent_event_key and ranking_mode.
+export interface RawEventRow {
+  event_key: string;
+  season_key: string;
+  region_key: string | null;
+  division_key: number;
+  division_name: string | null;
+  event_name: string;
+  start_date: string;
+  parent_event_key: string | null;
+  ranking_mode?: string | null;
+  [field: string]: unknown;
+}
+
+type NamedEvent = Pick<Event, 'eventName' | 'divisionName' | 'divisionKey'>;
+
+// A division is a numbered part of a split event. The parent (division_key 0) is the "Finals" row.
+export const isDivision = (event: NamedEvent): boolean =>
+  !!event.divisionName && event.divisionKey !== 0;
+
+// "<event name> - <division name> Division" for a division, the plain event name otherwise.
+export const eventDisplayName = (event: NamedEvent): string =>
+  isDivision(event) ? `${event.eventName} - ${event.divisionName} Division` : event.eventName;
+
+//#endregion

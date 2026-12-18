@@ -3,6 +3,7 @@ import SingleMatchTable from '@/components/ui/single-match-table';
 import Match from '@the-orange-alliance/api/lib/cjs/models/Match';
 import { useTranslate } from '@/i18n/i18n';
 import { Card, CardContent, CardHeader, Divider, Link, Typography, useTheme } from '@mui/material';
+import { eventDisplayName } from '@/lib/utils/event';
 import { useAppContext } from '@/lib/toa-context';
 import { CURRENT_SEASON } from '@/constants';
 
@@ -29,7 +30,7 @@ const LeaderboardCard: React.FC<LeaderboardCardProps> = ({ quals, elims, overall
         </Typography>
         <NextLink href={`/events/${match.event.eventKey}`} passHref legacyBehavior>
           <Link underline="none" fontSize="0.875rem" color="text.secondary" display="block">
-            {match.event.fullEventName}
+            {eventDisplayName(match.event)}
           </Link>
         </NextLink>
         <NextLink href={`/matches/${match.matchKey}`} passHref legacyBehavior>

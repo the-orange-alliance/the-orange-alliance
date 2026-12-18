@@ -20,6 +20,7 @@ import { SearchResult } from '@the-orange-alliance/api/lib/cjs/models';
 import TOAProvider from '@/providers/toa-provider';
 import { useTranslate } from '@/i18n/i18n';
 import { getEventDescription } from '@/lib/utils/common';
+import { eventDisplayName } from '@/lib/utils/event';
 
 interface Option {
   key: string;
@@ -109,7 +110,7 @@ const Search: React.FC<SearchProps> = ({
               : {
                   key: item.eventKey,
                   type: 'event' as const,
-                  label: item.fullEventName,
+                  label: eventDisplayName(item),
                   description: getEventDescription(item)
                 }
           )

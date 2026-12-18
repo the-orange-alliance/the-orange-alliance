@@ -17,6 +17,7 @@ import {
 import { PlayCircleOutline, QueryBuilder } from '@mui/icons-material';
 import { useTranslate } from '@/i18n/i18n';
 import { fetchMatchData, IRawMatchProps, useMatchData } from '@/lib/page-helpers/match-helper';
+import { eventDisplayName } from '@/lib/utils/event';
 import { eventYear, getEventDescription, readableDate } from '@/lib/utils/common';
 import SingleMatchTable from '@/components/ui/single-match-table';
 import MatchDetailsCard from '@/components/pages/match/match-details-card';
@@ -35,10 +36,10 @@ const MatchPage: NextPage<IRawMatchProps> = props => {
   return (
     <>
       <SEO
-        title={`${match.matchName} - ${match.event.fullEventName}`}
+        title={`${match.matchName} - ${eventDisplayName(match.event)}`}
         description={`Match results for ${match.matchName} at the ${eventYear(
           match.event.startDate
-        )} ${match.event.fullEventName} in ${getEventDescription(match.event)}.`}
+        )} ${eventDisplayName(match.event)} in ${getEventDescription(match.event)}.`}
         ogImage={ogImage}
         url={`/matches/${match.matchKey}`}
       />
@@ -53,9 +54,7 @@ const MatchPage: NextPage<IRawMatchProps> = props => {
             pt={0.5}
             underline="none"
           >
-            {match.event.divisionName
-              ? match.event.eventName + ' - ' + match.event.divisionName
-              : match.event.eventName}
+            {eventDisplayName(match.event)}
           </Link>
         </NextLink>
         <Grid container spacing={2} mt={2}>
@@ -164,7 +163,7 @@ export const getServerSideProps: GetServerSideProps = async ({ query }) => {
     try {
       props.ogImage = createOpengraphImageUrl({
         title: match.matchName,
-        description1: event.fullEventName,
+        description1: eventDisplayName(event),
         description2: getEventDescription(event)
       });
     } catch (err) {

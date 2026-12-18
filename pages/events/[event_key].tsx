@@ -11,6 +11,7 @@ import {
 import { DataSource } from '@the-orange-alliance/api/lib/cjs/models/types/DataSource';
 import { useTranslate } from '@/i18n/i18n';
 import { fetchEventData, IRawEventProps, useEventData } from '@/lib/page-helpers/event-helper';
+import { eventDisplayName } from '@/lib/utils/event';
 import { eventYear, getEventDescription, readableEventDate } from '@/lib/utils/common';
 import { Box, Container } from '@mui/material';
 import SEO from '@/components/seo';
@@ -66,16 +67,16 @@ const EventPage: NextPage<IRawEventProps> = props => {
   return (
     <>
       <SEO
-        title={`${year} ${eventData.fullEventName}`}
-        description={`Match results and rankings for the ${year} ${
-          eventData.fullEventName
-        } in ${getEventDescription(eventData)}.`}
+        title={`${year} ${eventDisplayName(eventData)}`}
+        description={`Match results and rankings for the ${year} ${eventDisplayName(
+          eventData
+        )} in ${getEventDescription(eventData)}.`}
         ogImage={ogImage}
         url={`/events/${eventData.eventKey}`}
       />
       <Container sx={{ py: 6 }}>
         <Typography variant="h1">
-          {year} {eventData.fullEventName}
+          {year} {eventData.eventName}
         </Typography>
 
         <Box mt={2} mb={4} ml={1}>
@@ -130,7 +131,7 @@ const EventPage: NextPage<IRawEventProps> = props => {
             </Typography>
           )}
 
-          {divisions.length > 0 && (
+          {divisions.length > 1 && (
             <DivisionsSwitcher divisions={divisions} eventKey={eventData.eventKey} />
           )}
         </Box>
@@ -237,7 +238,7 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
 
     try {
       props.ogImage = createOpengraphImageUrl({
-        title: event.fullEventName,
+        title: `${eventYear(event.startDate)} ${eventDisplayName(event)}`,
         description1: event.getLocation(true),
         description2: event.getDateString()
       });

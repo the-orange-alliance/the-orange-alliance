@@ -19,8 +19,9 @@ const DivisionsSwitcher: React.FC<Props> = ({ eventKey, divisions }) => {
         bgcolor: 'background.paper',
         borderRadius: 1,
         mt: 1,
-        overflow: 'scroll',
-        maxWidth: '100%'
+        overflowX: 'auto',
+        maxWidth: '100%',
+        verticalAlign: 'top'
       }}
     >
       <Stack direction="row" spacing={0.5} width="fit-content">
@@ -46,7 +47,7 @@ const DivisionsSwitcher: React.FC<Props> = ({ eventKey, divisions }) => {
                   py: 1
                 }}
               >
-                {division.divisionName} Division
+                {division.divisionName}
               </Button>
             </NextLink>
           );

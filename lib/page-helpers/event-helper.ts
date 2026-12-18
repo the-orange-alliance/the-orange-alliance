@@ -11,8 +11,7 @@ import {
 import { getInsightsType } from '@the-orange-alliance/api/lib/cjs/models/game-specifics/InsightsData';
 import TOAProvider from '@/providers/toa-provider';
 import { undefinedToNull } from '@/lib/utils/common';
-
-const MAX_EVENT_DIVISIONS = 5; // FIRST Championships have 4 divisions + 1 master division
+import { RawEventRow, RawFetch } from '@/lib/utils/event';
 
 export interface IRawEventProps {
   event: any;
@@ -56,24 +55,40 @@ export const parseEventProps = (props: IRawEventProps): IEventProps => {
   const divisions = props.divisions.map((e: any) => new Event().fromJSON(e));
 
   const streams = props.streams.map((s: any) => new EventLiveStream().fromJSON(s));
-  return { event, streams, divisions, ogImage: props.ogImage, rankingMode: props.rankingMode ?? null };
+  return {
+    event,
+    streams,
+    divisions,
+    ogImage: props.ogImage,
+    rankingMode: props.rankingMode ?? null
+  };
 };
 
 export const useEventData = (props: IRawEventProps): IEventProps =>
   useMemo(() => parseEventProps(props), [props]);
 
-type RawFetch = { fetch(url: string): Promise<string> };
+const rawFetch = async (url: string): Promise<RawEventRow[]> => {
+  const text = await (TOAProvider.getAPI() as unknown as RawFetch).fetch(url);
+  const rows: RawEventRow[] = JSON.parse(text);
+  return Array.isArray(rows) ? rows : [];
+};
 
+// The Event model drops ranking_mode, so read it from the raw row.
 const fetchRankingMode = (eventKey: string): Promise<string | null> =>
-  (TOAProvider.getAPI() as unknown as RawFetch)
-    .fetch(`/event/${eventKey}`)
-    .then(text => {
-      const rows: { ranking_mode?: string | null }[] = JSON.parse(text);
-      return (Array.isArray(rows) ? rows[0]?.ranking_mode : null) ?? null;
-    })
+  rawFetch(`/event/${eventKey}`)
+    .then(rows => rows[0]?.ranking_mode ?? null)
     .catch(err => {
       console.error('[event-helper] ranking_mode fetch failed:', err);
       return null;
+    });
+
+// The whole division group in one request: parent first, then divisions. A normal event returns itself.
+const fetchDivisions = (eventKey: string): Promise<Event[]> =>
+  rawFetch(`/event/${eventKey}/divisions`)
+    .then(rows => (rows.length > 1 ? rows.map(row => new Event().fromJSON(row)) : []))
+    .catch(err => {
+      console.error('[event-helper] divisions fetch failed:', err);
+      return [];
     });
 
 export const fetchEventData = async (eventKey: string): Promise<IRawEventProps> => {
@@ -94,7 +109,8 @@ export const fetchEventData = async (eventKey: string): Promise<IRawEventProps> 
       .getEventInsights(eventKey, 'elims')
       .catch(() => [] as any[]),
     TOAProvider.getAPI().getEventStreams(eventKey),
-    fetchRankingMode(eventKey)
+    fetchRankingMode(eventKey),
+    fetchDivisions(eventKey)
   ]);
 
   const event = data[0];
@@ -106,24 +122,7 @@ export const fetchEventData = async (eventKey: string): Promise<IRawEventProps> 
   const insights = [data[6][0], data[7][0]];
   const streams = data[8];
 
-  let divisions: Event[] = [];
-  if (event.divisionName) {
-    const divisionsToFetch = Array.from({ length: MAX_EVENT_DIVISIONS }, (_, i) => i).filter(
-      // Skip fetching the current division
-      key => key !== event.divisionKey
-    );
-    divisions = await Promise.all(
-      divisionsToFetch.map(divisionId =>
-        TOAProvider.getAPI()
-          .getEvent(eventKey.slice(0, -1) + divisionId)
-          .catch(() => null)
-      )
-    ).then(results => results.filter(e => e !== null));
-    if (divisions.length > 0) {
-      divisions.push(event);
-      divisions.sort((a, b) => a.divisionKey - b.divisionKey);
-    }
-  }
+  const divisions = data[10];
 
   const newInsights = [];
   for (const i of insights) {

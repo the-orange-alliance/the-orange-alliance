@@ -1,4 +1,4 @@
-import { SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { SyntheticEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { NextPage } from 'next';
 import Image from 'next/image';
 import { Badge, Box, Card, CardContent, Container, Tab, Tabs, Typography } from '@mui/material';
@@ -7,6 +7,9 @@ import EventItem from '@/components/ui/event-item';
 import FiltersCard from '@/components/ui/filters-card';
 import {
   fetchEventsData,
+  fetchSeasonEvents,
+  groupEvents,
+  IEventsProps,
   IRawEventsProps,
   organizeEventsByWeek,
   parseEventsProps
@@ -21,12 +24,13 @@ import { format } from 'date-fns';
 
 const EventsPage: NextPage<IRawEventsProps> = props => {
   const { regions, seasons } = useAppContext();
-  const { events: initialEvents } = parseEventsProps(props);
+  const { events: initialEvents, parentKeys: initialParentKeys } = parseEventsProps(props);
   const t = useTranslate();
   const [selectedRegion, setSelectedRegion] = useState<Region>(() => regions[0]);
   const [selectedSeason, setSelectedSeason] = useState<Season>(() => seasons[0]);
   const [isFetching, setFetching] = useState<boolean>(false);
   const [seasonEvents, setSeasonEvents] = useState(initialEvents);
+  const [parentKeys, setParentKeys] = useState(initialParentKeys);
   const [filteredEvents, setFilteredEvents] = useState(seasonEvents);
   const [weeks, setWeeks] = useState(organizeEventsByWeek(filteredEvents));
   const [selectedWeek, setSelectedWeek] = useState<string>(weeks[0]?.weekKey);
@@ -43,20 +47,23 @@ const EventsPage: NextPage<IRawEventsProps> = props => {
       if (season.seasonKey === CURRENT_SEASON) {
         setFetching(false);
         setSeasonEvents(initialEvents);
+        setParentKeys(initialParentKeys);
       } else {
         setFetching(true);
         setSeasonEvents([]);
-        TOAProvider.getAPI()
-          .getEvents({ season_key: season.seasonKey, includeTeamCount: true })
-          .catch(() => [])
-          .then(events => {
+        setParentKeys({});
+        fetchSeasonEvents(season.seasonKey)
+          .then(parseEventsProps)
+          .catch((): IEventsProps => ({ events: [], parentKeys: {} }))
+          .then(data => {
             if (requestedSeason.current !== season.seasonKey) return;
-            setSeasonEvents(events);
+            setSeasonEvents(data.events);
+            setParentKeys(data.parentKeys);
             setFetching(false);
           });
       }
     },
-    [initialEvents]
+    [initialEvents, initialParentKeys]
   );
 
   const handleRegionSelect = (region: Region) => {
@@ -92,8 +99,14 @@ const EventsPage: NextPage<IRawEventsProps> = props => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const groups = useMemo(
+    () => groupEvents(filteredEvents, parentKeys),
+    [filteredEvents, parentKeys]
+  );
+
+  // Top-level rows only; nested divisions do not count.
   const getEventsByWeek = (week: Week) => {
-    return filteredEvents.filter(event => event.weekKey === week.weekKey);
+    return groups.filter(group => group.event.weekKey === week.weekKey);
   };
 
   return (
@@ -139,9 +152,15 @@ const EventsPage: NextPage<IRawEventsProps> = props => {
             {!isFetching && filteredEvents.length > 0 && (
               <CardContent>
                 <Box sx={{ width: '100%' }}>
-                  {filteredEvents.map(event => {
-                    if (event.weekKey === selectedWeek) {
-                      return <EventItem key={event.eventKey} event={event} />;
+                  {groups.map(group => {
+                    if (group.event.weekKey === selectedWeek) {
+                      return (
+                        <EventItem
+                          key={group.event.eventKey}
+                          event={group.event}
+                          divisions={group.divisions}
+                        />
+                      );
                     }
                   })}
                 </Box>

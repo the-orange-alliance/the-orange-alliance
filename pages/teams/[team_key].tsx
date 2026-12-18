@@ -41,6 +41,7 @@ import {
 } from '@mui/icons-material';
 import { useTranslate } from '@/i18n/i18n';
 import { fetchTeamData, IRawTeamProps, useTeamData } from '@/lib/page-helpers/team-helper';
+import { eventDisplayName } from '@/lib/utils/event';
 import { getLocationString, getSeasonString, readableEventDate } from '@/lib/utils/common';
 import { CURRENT_SEASON } from '@/constants';
 import { Season, Team } from '@the-orange-alliance/api/lib/cjs/models';
@@ -240,7 +241,7 @@ const TeamPage: NextPage<IRawTeamProps> = props => {
                     title={
                       <NextLink href={`/events/${event.eventKey}`} passHref legacyBehavior>
                         <Link fontSize="1.25rem" underline="none">
-                          {event.fullEventName}
+                          {eventDisplayName(event)}
                         </Link>
                       </NextLink>
                     }
@@ -439,9 +440,7 @@ const TeamPage: NextPage<IRawTeamProps> = props => {
                       sx={{ fontSize: '0.875rem', px: 1.5 }}
                       onClick={() => scrollToEvent(event.eventKey)}
                     >
-                      {event.divisionName
-                        ? event.eventName + ' - ' + event.divisionName + ' Division'
-                        : event.eventName}
+                      {eventDisplayName(event)}
                     </ListItemButton>
                   ))}
                 </List>
