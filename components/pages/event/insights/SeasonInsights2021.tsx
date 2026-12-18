@@ -2,6 +2,7 @@ import UltimateGoalInsights from '@the-orange-alliance/api/lib/cjs/models/game-s
 import { Grid, Typography } from '@mui/material';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import ChartContainer from '@/components/ui/chart-container';
+import { getLineProps, WeekTooltip, weekAxisProps } from './weekChart';
 import { getWeekShort } from '@/lib/utils/common';
 import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import { insightsGraphColors as colors } from '@/constants';
@@ -12,6 +13,7 @@ interface IProps {
 
 const SeasonInsights2021 = (props: IProps) => {
   const { insights } = props;
+  const lineProps = getLineProps(insights);
 
   const autoRings = [];
   const teleRings = [];
@@ -83,13 +85,31 @@ const SeasonInsights2021 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip />
+              <Tooltip content={<WeekTooltip insights={insights} />} />
               <Legend />
-              <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Avg High Rings" />
-              <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Avg Mid Rings" />
-              <Line type="monotone" dataKey="y3" stroke="#F44336" name="Avg Low Rings" />
+              <Line
+                {...lineProps}
+                type="monotone"
+                dataKey="y1"
+                stroke={colors[0]}
+                name="Avg High Rings"
+              />
+              <Line
+                {...lineProps}
+                type="monotone"
+                dataKey="y2"
+                stroke={colors[1]}
+                name="Avg Mid Rings"
+              />
+              <Line
+                {...lineProps}
+                type="monotone"
+                dataKey="y3"
+                stroke="#F44336"
+                name="Avg Low Rings"
+              />
             </LineChart>
           </ChartContainer>
         </Grid>
@@ -116,11 +136,17 @@ const SeasonInsights2021 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip />
+              <Tooltip content={<WeekTooltip insights={insights} />} />
               <Legend />
-              <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Percent Navigated" />
+              <Line
+                {...lineProps}
+                type="monotone"
+                dataKey="y1"
+                stroke={colors[0]}
+                name="Percent Navigated"
+              />
             </LineChart>
           </ChartContainer>
         </Grid>
@@ -147,11 +173,17 @@ const SeasonInsights2021 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip />
+              <Tooltip content={<WeekTooltip insights={insights} />} />
               <Legend />
-              <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Avg Wobbles Delivered" />
+              <Line
+                {...lineProps}
+                type="monotone"
+                dataKey="y1"
+                stroke={colors[0]}
+                name="Avg Wobbles Delivered"
+              />
             </LineChart>
           </ChartContainer>
         </Grid>
@@ -178,13 +210,31 @@ const SeasonInsights2021 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip />
+              <Tooltip content={<WeekTooltip insights={insights} />} />
               <Legend />
-              <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Avg High Rings" />
-              <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Avg Mid Rings" />
-              <Line type="monotone" dataKey="y3" stroke="#F44336" name="Avg Low Rings" />
+              <Line
+                {...lineProps}
+                type="monotone"
+                dataKey="y1"
+                stroke={colors[0]}
+                name="Avg High Rings"
+              />
+              <Line
+                {...lineProps}
+                type="monotone"
+                dataKey="y2"
+                stroke={colors[1]}
+                name="Avg Mid Rings"
+              />
+              <Line
+                {...lineProps}
+                type="monotone"
+                dataKey="y3"
+                stroke="#F44336"
+                name="Avg Low Rings"
+              />
             </LineChart>
           </ChartContainer>
         </Grid>
@@ -211,23 +261,31 @@ const SeasonInsights2021 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip />
+              <Tooltip content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 dataKey="y1"
                 stroke={colors[0]}
                 name="Avg PowerShots Autonomous"
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 dataKey="y2"
                 stroke={colors[1]}
                 name="Avg PowerShots Autonomous"
               />
-              <Line type="monotone" dataKey="y1" stroke={colors[1]} name="Avg PowerShots End" />
+              <Line
+                {...lineProps}
+                type="monotone"
+                dataKey="y1"
+                stroke={colors[1]}
+                name="Avg PowerShots End"
+              />
             </LineChart>
           </ChartContainer>
         </Grid>
@@ -254,17 +312,19 @@ const SeasonInsights2021 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip />
+              <Tooltip content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 dataKey="y1"
                 stroke={colors[0]}
                 name="Percent Wobbles on Start"
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 dataKey="y1"
                 stroke={colors[1]}

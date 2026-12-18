@@ -88,7 +88,22 @@ export function getShortMonth(month: number) {
   }
 }
 
+// Season insights are keyed by the Monday of the week as YYYY-MM-DD (UTC calendar day). Older stored
+// insights are keyed by month name, week number or a special key such as CMPHOU.
+export function isWeekDateKey(week: unknown): week is string {
+  return typeof week === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(week);
+}
+
+// Title of an insights week: "Dec 7, 2026" for a date key, the short label for an older key.
+export function getWeekTitle(week: string): string {
+  return isWeekDateKey(week) ? readableEventDate(week) : getWeekShort(week);
+}
+
 export function getWeekShort(week: any) {
+  if (isWeekDateKey(week)) {
+    const d = new Date(week);
+    return isNaN(d.getTime()) ? week : `${getShortMonth(d.getUTCMonth())} ${d.getUTCDate()}`;
+  }
   const parsed = parseInt(week);
   if (!isNaN(parsed)) {
     return `Wk ${week}`;

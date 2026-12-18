@@ -2,6 +2,7 @@ import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import { Grid, Typography } from '@mui/material';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import ChartContainer from '@/components/ui/chart-container';
+import { getLineProps, WeekTooltip, weekAxisProps } from './weekChart';
 import { getWeekShort } from '@/lib/utils/common';
 import SeasonInsights2223 from './SeasonInsights2223';
 import SeasonInsights2122 from './SeasonInsights2122';
@@ -10,17 +11,19 @@ import SeasonInsights1920 from './SeasonInsights1920';
 import SeasonInsights1819 from './SeasonInsights1819';
 import SeasonInsights1718 from './SeasonInsights1718';
 import { insightsGraphColors as colors } from '@/constants';
+import type { WeekInsights } from '@/lib/page-helpers/insightsHelper';
 
 const seasonSpecificKeys = ['2223', '2122', '2021', '1920', '1819', '1718'];
 
 interface IProps {
-  insights: { [key: string]: Insights };
+  insights: { [key: string]: WeekInsights };
   seasonKey: string;
 }
 
 const InsightsTab = (props: IProps) => {
   const { insights, seasonKey } = props;
 
+  const lineProps = getLineProps(insights);
   const hasSeasonSpecific = seasonSpecificKeys.includes(seasonKey);
 
   const matchScoresData = [];
@@ -71,11 +74,12 @@ const InsightsTab = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip />
+              <Tooltip content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 dataKey="y1"
                 stroke={colors[0]}
@@ -83,6 +87,7 @@ const InsightsTab = (props: IProps) => {
                 isAnimationActive={false}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 dataKey="y2"
                 stroke={colors[1]}
@@ -115,11 +120,12 @@ const InsightsTab = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip />
+              <Tooltip content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 dataKey="y1"
                 stroke={colors[0]}
@@ -152,11 +158,12 @@ const InsightsTab = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip />
+              <Tooltip content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 dataKey="y1"
                 stroke={colors[0]}
@@ -164,6 +171,7 @@ const InsightsTab = (props: IProps) => {
                 isAnimationActive={false}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 dataKey="y2"
                 stroke={colors[1]}

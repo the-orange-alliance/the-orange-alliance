@@ -4,6 +4,7 @@ import { Box, Card, Tab, Tabs, Typography, useMediaQuery, useTheme } from '@mui/
 import { useRouter } from 'next/router';
 import { useTranslate } from '@/i18n/i18n';
 import {
+  dropSmallWeeks,
   getInsightsData,
   IRawInsightsProps,
   parseInsightsProps
@@ -58,10 +59,18 @@ const InsightsPage: NextPage<IRawInsightsProps> = props => {
           </Tabs>
 
           <Box sx={{ marginTop: 2, pb: 6 }}>
-            {currentTab === 0 && <InsightsTab insights={qualsMultiTeam} seasonKey={seasonKey} />}
-            {currentTab === 1 && <InsightsTab insights={elimsMultiTeam} seasonKey={seasonKey} />}
-            {currentTab === 2 && <InsightsTab insights={qualsSingleTeam} seasonKey={seasonKey} />}
-            {currentTab === 3 && <InsightsTab insights={combo} seasonKey={seasonKey} />}
+            {currentTab === 0 && (
+              <InsightsTab insights={dropSmallWeeks(qualsMultiTeam)} seasonKey={seasonKey} />
+            )}
+            {currentTab === 1 && (
+              <InsightsTab insights={dropSmallWeeks(elimsMultiTeam)} seasonKey={seasonKey} />
+            )}
+            {currentTab === 2 && (
+              <InsightsTab insights={dropSmallWeeks(qualsSingleTeam)} seasonKey={seasonKey} />
+            )}
+            {currentTab === 3 && (
+              <InsightsTab insights={dropSmallWeeks(combo)} seasonKey={seasonKey} />
+            )}
           </Box>
         </Card>
       )}

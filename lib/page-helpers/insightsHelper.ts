@@ -2,64 +2,101 @@ import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import TOAProvider from '@/providers/toa-provider';
 import { undefinedToNull } from '@/lib/utils/common';
 import { getInsightsType } from '@the-orange-alliance/api/lib/cjs/models/game-specifics/InsightsData';
-import { CURRENT_SEASON } from '@/constants';
+import { CURRENT_SEASON, MIN_INSIGHTS_WEEK_MATCHES } from '@/constants';
 
 /* Seasons without single-team matches in the API */
 const LEGACY_SEASONS = ['1617', '1718', '1819', '1920'];
 
+/* An insights week with the matches it holds, which the API client model does not carry */
+type WeekInsights = Insights & { matchCount?: number };
+
+/* The week as the page props carry it: the model JSON plus match_count */
+type RawWeekInsights = Record<string, unknown>;
+
 interface IRawInsightsProps {
-  qualsSingleTeam: { [key: string]: any };
-  qualsMultiTeam: { [key: string]: any };
-  elimsMultiTeam: { [key: string]: any };
-  combo: { [key: string]: any[] };
+  qualsSingleTeam: { [key: string]: RawWeekInsights };
+  qualsMultiTeam: { [key: string]: RawWeekInsights };
+  elimsMultiTeam: { [key: string]: RawWeekInsights };
+  combo: { [key: string]: RawWeekInsights };
   seasonKey: string;
   /** True when the API failed or has no insights for the season and region */
   unavailable: boolean;
 }
 
 interface IInsightsProps {
-  qualsSingleTeam: { [key: string]: Insights };
-  qualsMultiTeam: { [key: string]: Insights };
-  elimsMultiTeam: { [key: string]: Insights };
-  combo: { [key: string]: Insights };
+  qualsSingleTeam: { [key: string]: WeekInsights };
+  qualsMultiTeam: { [key: string]: WeekInsights };
+  elimsMultiTeam: { [key: string]: WeekInsights };
+  combo: { [key: string]: WeekInsights };
   seasonKey: string;
   unavailable: boolean;
 }
 
-const parseInsightsProps = (props: IRawInsightsProps): IInsightsProps => {
-  const qualsSingleTeam = {} as { [key: string]: Insights };
-  const qualsMultiTeam = {} as { [key: string]: Insights };
-  const elimsMultiTeam = {} as { [key: string]: Insights };
-  const combo = {} as { [key: string]: Insights };
-
-  for (const key in props.elimsMultiTeam) {
-    elimsMultiTeam[key] = getInsightsType(props.seasonKey).fromJSON(props.elimsMultiTeam[key]);
+const parseGroup = (
+  seasonKey: string,
+  raw: { [key: string]: RawWeekInsights }
+): { [key: string]: WeekInsights } => {
+  const group = {} as { [key: string]: WeekInsights };
+  for (const key in raw) {
+    const insights: WeekInsights = getInsightsType(seasonKey).fromJSON(raw[key]);
+    if (typeof raw[key].match_count === 'number') insights.matchCount = raw[key].match_count;
+    group[key] = insights;
   }
-
-  for (const key in props.combo) {
-    combo[key] = getInsightsType(props.seasonKey).fromJSON(props.combo[key]);
-  }
-
-  for (const key in props.qualsSingleTeam) {
-    qualsSingleTeam[key] = getInsightsType(props.seasonKey).fromJSON(props.qualsSingleTeam[key]);
-  }
-
-  for (const key in props.qualsMultiTeam) {
-    qualsMultiTeam[key] = getInsightsType(props.seasonKey).fromJSON(props.qualsMultiTeam[key]);
-  }
-
-  return {
-    qualsSingleTeam,
-    qualsMultiTeam,
-    elimsMultiTeam,
-    combo,
-    seasonKey: props.seasonKey,
-    unavailable: props.unavailable
-  };
+  return group;
 };
 
+const parseInsightsProps = (props: IRawInsightsProps): IInsightsProps => ({
+  qualsSingleTeam: parseGroup(props.seasonKey, props.qualsSingleTeam),
+  qualsMultiTeam: parseGroup(props.seasonKey, props.qualsMultiTeam),
+  elimsMultiTeam: parseGroup(props.seasonKey, props.elimsMultiTeam),
+  combo: parseGroup(props.seasonKey, props.combo),
+  seasonKey: props.seasonKey,
+  unavailable: props.unavailable
+});
+
+/* Weeks with fewer matches than MIN_INSIGHTS_WEEK_MATCHES are not drawn. Keys stored before weekly buckets have no count and stay. */
+const dropSmallWeeks = (insights: {
+  [key: string]: WeekInsights;
+}): { [key: string]: WeekInsights } =>
+  Object.fromEntries(
+    Object.entries(insights).filter(
+      ([, week]) => week.matchCount === undefined || week.matchCount >= MIN_INSIGHTS_WEEK_MATCHES
+    )
+  );
+
+type SeasonInsightsQuery = {
+  region_key?: string;
+  type: 'elims' | 'quals';
+  single_team: 'included' | 'excluded' | 'only';
+};
+
+/* The API client's fetch, which the typed client does not expose */
+type FetchingApi = { fetch(path: string, query?: object): Promise<string> };
+
+/* Like the client's getSeasonInsights, but keeps match_count of each week */
+const getSeasonInsights = async (
+  seasonKey: string,
+  query: SeasonInsightsQuery
+): Promise<{ [key: string]: WeekInsights }> => {
+  const api = TOAProvider.getAPI() as unknown as FetchingApi;
+  const body = JSON.parse(await api.fetch(`/insights/${seasonKey}`, query));
+  const data = {} as { [key: string]: WeekInsights };
+  for (const [key, value] of Object.entries<RawWeekInsights>(body)) {
+    const insights: WeekInsights = getInsightsType(seasonKey).fromJSON(value);
+    if (typeof value?.match_count === 'number') insights.matchCount = value.match_count;
+    data[key] = insights;
+  }
+  return data;
+};
+
+/* Model JSON for the page props. Older stored insights have no count: omit it, undefined cannot be serialized. */
+const toRaw = (insights: WeekInsights): RawWeekInsights => ({
+  ...(undefinedToNull(insights.toJSON()) as object),
+  ...(insights.matchCount === undefined ? {} : { match_count: insights.matchCount })
+});
+
 /* The API client turns an error body into entries instead of throwing: reject any entry that is not insights */
-const assertInsights = (data: { [key: string]: Insights }, what: string) => {
+const assertInsights = (data: { [key: string]: WeekInsights }, what: string) => {
   for (const key in data) {
     if (typeof data[key]?.averageMatchScore !== 'number') {
       throw new Error(`unexpected response for ${what}: entry '${key}' is not insights`);
@@ -81,22 +118,22 @@ const fetchInsightsData = async (
   /* Seasons where single-team matches are a thing */
   if (seasonKey === '2021' || seasonKey === '2122' || seasonKey === '2223') {
     const data = await Promise.all([
-      TOAProvider.getAPI().getSeasonInsights(seasonKey, {
+      getSeasonInsights(seasonKey, {
         ...optionalProps,
         type: 'elims',
         single_team: 'excluded'
       }),
-      TOAProvider.getAPI().getSeasonInsights(seasonKey, {
+      getSeasonInsights(seasonKey, {
         ...optionalProps,
         type: 'quals',
         single_team: 'included'
       }),
-      TOAProvider.getAPI().getSeasonInsights(seasonKey, {
+      getSeasonInsights(seasonKey, {
         ...optionalProps,
         type: 'quals',
         single_team: 'only'
       }),
-      TOAProvider.getAPI().getSeasonInsights(seasonKey, {
+      getSeasonInsights(seasonKey, {
         ...optionalProps,
         type: 'quals',
         single_team: 'excluded'
@@ -112,22 +149,22 @@ const fetchInsightsData = async (
 
     for (const key in data[0]) {
       data[0][key].highScoreMatch = null;
-      elimsMultiTeam[key] = undefinedToNull(data[0][key].toJSON());
+      elimsMultiTeam[key] = toRaw(data[0][key]);
     }
 
     for (const key in data[1]) {
       data[1][key].highScoreMatch = null;
-      combo[key] = undefinedToNull(data[1][key].toJSON());
+      combo[key] = toRaw(data[1][key]);
     }
 
     for (const key in data[2]) {
       data[2][key].highScoreMatch = null;
-      qualsSingleTeam[key] = undefinedToNull(data[2][key].toJSON());
+      qualsSingleTeam[key] = toRaw(data[2][key]);
     }
 
     for (const key in data[3]) {
       data[3][key].highScoreMatch = null;
-      qualsMultiTeam[key] = undefinedToNull(data[3][key].toJSON());
+      qualsMultiTeam[key] = toRaw(data[3][key]);
     }
 
     return {
@@ -143,12 +180,12 @@ const fetchInsightsData = async (
     // The API has no single-team variants before 2021: only 'included' is valid there
     const singleTeam = LEGACY_SEASONS.includes(seasonKey) ? 'included' : 'excluded';
     const data = await Promise.all([
-      TOAProvider.getAPI().getSeasonInsights(seasonKey, {
+      getSeasonInsights(seasonKey, {
         ...optionalProps,
         type: 'elims',
         single_team: singleTeam
       }),
-      TOAProvider.getAPI().getSeasonInsights(seasonKey, {
+      getSeasonInsights(seasonKey, {
         ...optionalProps,
         type: 'quals',
         single_team: singleTeam
@@ -162,12 +199,12 @@ const fetchInsightsData = async (
 
     for (const key in data[0]) {
       data[0][key].highScoreMatch = null;
-      elimsMultiTeam[key] = undefinedToNull(data[0][key].toJSON());
+      elimsMultiTeam[key] = toRaw(data[0][key]);
     }
 
     for (const key in data[1]) {
       data[1][key].highScoreMatch = null;
-      qualsMultiTeam[key] = undefinedToNull(data[1][key].toJSON());
+      qualsMultiTeam[key] = toRaw(data[1][key]);
     }
 
     return {
@@ -220,5 +257,5 @@ const getInsightsData = async (
   }
 };
 
-export { parseInsightsProps, getInsightsData };
-export type { IInsightsProps, IRawInsightsProps };
+export { parseInsightsProps, getInsightsData, dropSmallWeeks };
+export type { IInsightsProps, IRawInsightsProps, WeekInsights };

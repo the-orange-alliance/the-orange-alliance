@@ -1,6 +1,7 @@
 import { Grid, Typography } from '@mui/material';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import ChartContainer from '@/components/ui/chart-container';
+import { getLineProps, WeekTooltip, weekAxisProps } from './weekChart';
 import { getWeekShort } from '@/lib/utils/common';
 import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import PowerPlayInsights from '@the-orange-alliance/api/lib/cjs/models/game-specifics/2223/PowerPlayInsights';
@@ -13,6 +14,7 @@ interface IProps {
 
 const SeasonInsights2122 = (props: IProps) => {
   const { insights } = props;
+  const lineProps = getLineProps(insights);
 
   const t = useTranslate();
 
@@ -100,11 +102,12 @@ const SeasonInsights2122 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip isAnimationActive={false} />
+              <Tooltip isAnimationActive={false} content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y1"
@@ -137,11 +140,12 @@ const SeasonInsights2122 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip isAnimationActive={false} />
+              <Tooltip isAnimationActive={false} content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y1"
@@ -149,6 +153,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.percent_terminal_substation')}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y2"
@@ -181,11 +186,12 @@ const SeasonInsights2122 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip isAnimationActive={false} />
+              <Tooltip isAnimationActive={false} content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y1"
@@ -193,6 +199,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_high_junction')}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y2"
@@ -200,6 +207,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_mid_junction')}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y3"
@@ -207,6 +215,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_low_junction')}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y4"
@@ -214,6 +223,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_ground_junction')}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y5"
@@ -246,11 +256,12 @@ const SeasonInsights2122 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip isAnimationActive={false} />
+              <Tooltip isAnimationActive={false} content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y1"
@@ -258,6 +269,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_high_junction')}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y2"
@@ -265,6 +277,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_mid_junction')}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y3"
@@ -272,6 +285,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_low_junction')}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y4"
@@ -304,11 +318,12 @@ const SeasonInsights2122 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip isAnimationActive={false} />
+              <Tooltip isAnimationActive={false} content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y1"
@@ -316,6 +331,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_terminal_far')}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y2"
@@ -348,11 +364,12 @@ const SeasonInsights2122 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip isAnimationActive={false} />
+              <Tooltip isAnimationActive={false} content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y1"
@@ -385,11 +402,12 @@ const SeasonInsights2122 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip isAnimationActive={false} />
+              <Tooltip isAnimationActive={false} content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y1"
@@ -397,6 +415,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.percent_beacons_used')}
               />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y2"
@@ -429,11 +448,12 @@ const SeasonInsights2122 = (props: IProps) => {
               }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name" {...weekAxisProps} />
               <YAxis />
-              <Tooltip isAnimationActive={false} />
+              <Tooltip isAnimationActive={false} content={<WeekTooltip insights={insights} />} />
               <Legend />
               <Line
+                {...lineProps}
                 type="monotone"
                 isAnimationActive={false}
                 dataKey="y1"
