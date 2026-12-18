@@ -2,7 +2,8 @@ import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import TOAProvider from '@/providers/toa-provider';
 import { undefinedToNull } from '@/lib/utils/common';
 import { getInsightsType } from '@the-orange-alliance/api/lib/cjs/models/game-specifics/InsightsData';
-import { CURRENT_SEASON, MIN_INSIGHTS_WEEK_MATCHES } from '@/constants';
+import { CURRENT_SEASON } from '@/constants';
+import { filterWeeksByMatchCount } from '@/lib/utils/insightsWeeks';
 
 /* Seasons without single-team matches in the API */
 const LEGACY_SEASONS = ['1617', '1718', '1819', '1920'];
@@ -54,15 +55,13 @@ const parseInsightsProps = (props: IRawInsightsProps): IInsightsProps => ({
   unavailable: props.unavailable
 });
 
-/* Weeks with fewer matches than MIN_INSIGHTS_WEEK_MATCHES are not drawn. Keys stored before weekly buckets have no count and stay. */
+/* Weeks of one series that are too small next to its busiest week are not drawn: see filterWeeksByMatchCount */
 const dropSmallWeeks = (insights: {
   [key: string]: WeekInsights;
-}): { [key: string]: WeekInsights } =>
-  Object.fromEntries(
-    Object.entries(insights).filter(
-      ([, week]) => week.matchCount === undefined || week.matchCount >= MIN_INSIGHTS_WEEK_MATCHES
-    )
-  );
+}): { [key: string]: WeekInsights } => {
+  const kept = new Set(filterWeeksByMatchCount(Object.values(insights)));
+  return Object.fromEntries(Object.entries(insights).filter(([, week]) => kept.has(week)));
+};
 
 type SeasonInsightsQuery = {
   region_key?: string;
