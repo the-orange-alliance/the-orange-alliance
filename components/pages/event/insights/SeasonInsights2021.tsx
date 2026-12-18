@@ -1,15 +1,7 @@
 import UltimateGoalInsights from '@the-orange-alliance/api/lib/cjs/models/game-specifics/2021/UltimateGoalInsights';
 import { Grid, Typography } from '@mui/material';
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import ChartContainer from '@/components/ui/chart-container';
 import { getWeekShort } from '@/lib/utils/common';
 import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import { insightsGraphColors as colors } from '@/constants';
@@ -71,19 +63,17 @@ const SeasonInsights2021 = (props: IProps) => {
       <Grid container spacing={4} justifyContent="center">
         {/* Auto Rings */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Autonomous Rings
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={autoRings}
               margin={{
                 top: 5,
@@ -101,24 +91,22 @@ const SeasonInsights2021 = (props: IProps) => {
               <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Avg Mid Rings" />
               <Line type="monotone" dataKey="y3" stroke="#F44336" name="Avg Low Rings" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Navigated */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Autonomous Navigation
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={nav}
               margin={{
                 top: 5,
@@ -134,24 +122,22 @@ const SeasonInsights2021 = (props: IProps) => {
               <Legend />
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Percent Navigated" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Auto Wobbles */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Autonomous Wobbles Delivered
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={wobbles}
               margin={{
                 top: 5,
@@ -167,24 +153,22 @@ const SeasonInsights2021 = (props: IProps) => {
               <Legend />
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Avg Wobbles Delivered" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Tele Rings */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             TeleOp Rings
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={teleRings}
               margin={{
                 top: 5,
@@ -202,24 +186,22 @@ const SeasonInsights2021 = (props: IProps) => {
               <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Avg Mid Rings" />
               <Line type="monotone" dataKey="y3" stroke="#F44336" name="Avg Low Rings" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* PowerShots */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             PowerShots
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={powerShots}
               margin={{
                 top: 5,
@@ -247,24 +229,22 @@ const SeasonInsights2021 = (props: IProps) => {
               />
               <Line type="monotone" dataKey="y1" stroke={colors[1]} name="Avg PowerShots End" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* End Wobbles */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             End Game Wobble Location
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={wobblesEnd}
               margin={{
                 top: 5,
@@ -291,7 +271,7 @@ const SeasonInsights2021 = (props: IProps) => {
                 name="Percent Wobbles in Drop Zone"
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
       </Grid>
     </>

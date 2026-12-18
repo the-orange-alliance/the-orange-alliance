@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { GetServerSideProps, GetServerSidePropsContext, NextPage } from 'next';
-import { Box, Card, Tab, Tabs, Typography } from '@mui/material';
+import { Box, Card, Tab, Tabs, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useRouter } from 'next/router';
 import { useTranslate } from '@/i18n/i18n';
 import {
@@ -16,6 +16,8 @@ import { getSeasonString } from '@/lib/utils/common';
 
 const InsightsPage: NextPage<IRawInsightsProps> = props => {
   const t = useTranslate();
+  const theme = useTheme();
+  const isSmall = useMediaQuery(theme.breakpoints.down('md'));
   const { seasons } = useAppContext();
   const [currentTab, setCurrentTab] = useState<number>(0);
   const { elimsMultiTeam, combo, qualsMultiTeam, qualsSingleTeam, seasonKey } =
@@ -35,7 +37,9 @@ const InsightsPage: NextPage<IRawInsightsProps> = props => {
 
       <Card sx={{ margin: 2, marginTop: 5 }}>
         <Tabs
-          variant="fullWidth"
+          variant={isSmall ? 'scrollable' : 'fullWidth'}
+          scrollButtons="auto"
+          allowScrollButtonsMobile
           value={currentTab}
           onChange={(_, newValue) => setCurrentTab(newValue)}
         >

@@ -1,14 +1,6 @@
 import { Grid, Typography } from '@mui/material';
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import ChartContainer from '@/components/ui/chart-container';
 import { getWeekShort } from '@/lib/utils/common';
 import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import PowerPlayInsights from '@the-orange-alliance/api/lib/cjs/models/game-specifics/2223/PowerPlayInsights';
@@ -88,19 +80,17 @@ const SeasonInsights2122 = (props: IProps) => {
       <Grid container spacing={4} justifyContent="center">
         {/* Auto Signal Sleeves */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             {t('pages.event.subpages.insights.2223.title_signal_sleeves')}
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={autoSignalSleeves}
               margin={{
                 top: 5,
@@ -122,24 +112,22 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.percent_signal_sleeves')}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Auto Parking */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             {t('pages.event.subpages.insights.2223.title_auto_parking')}
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={autoParked}
               margin={{
                 top: 5,
@@ -168,24 +156,22 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.percent_signal_zone')}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Auto Cones */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             {t('pages.event.subpages.insights.2223.title_auto_cones')}
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={autoCones}
               margin={{
                 top: 5,
@@ -235,24 +221,22 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_terminal_general')}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Tele Cones */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             {t('pages.event.subpages.insights.2223.title_tele_cones')}
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={teleJunctions}
               margin={{
                 top: 5,
@@ -295,24 +279,22 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_ground_junction')}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Tele Terminals */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             {t('pages.event.subpages.insights.2223.title_tele_terminals')}
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={teleTerminals}
               margin={{
                 top: 5,
@@ -341,24 +323,22 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_terminal_near')}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* End Navigation */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             {t('pages.event.subpages.insights.2223.title_end_nav')}
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={endNavigated}
               margin={{
                 top: 5,
@@ -380,24 +360,22 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.percent_navigated')}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* End Beacons/Owned */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             {t('pages.event.subpages.insights.2223.title_end_beacons_owned')}
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={endBeacons}
               margin={{
                 top: 5,
@@ -426,24 +404,22 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.avg_owned_junctions')}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* End Circuits */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             {t('pages.event.subpages.insights.2223.title_end_circuits')}
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={endCircuits}
               margin={{
                 top: 5,
@@ -465,7 +441,7 @@ const SeasonInsights2122 = (props: IProps) => {
                 name={t('pages.event.subpages.insights.2223.percent_circuits')}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
       </Grid>
     </>

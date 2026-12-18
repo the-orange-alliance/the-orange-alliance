@@ -1,15 +1,7 @@
 import RelicRecoveryInsights from '@the-orange-alliance/api/lib/cjs/models/game-specifics/1718/RelicRecoveryInsights';
 import { Grid, Typography } from '@mui/material';
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import ChartContainer from '@/components/ui/chart-container';
 import { getWeekShort } from '@/lib/utils/common';
 import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import { insightsGraphColors as colors } from '@/constants';
@@ -63,19 +55,17 @@ const SeasonInsights1718 = (props: IProps) => {
       <Grid container spacing={4} justifyContent="center">
         {/* Auto Glyphs */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Autonomous Glyphs
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={autoGlyphs}
               margin={{
                 top: 5,
@@ -91,24 +81,22 @@ const SeasonInsights1718 = (props: IProps) => {
               <Legend />
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Avg Glyphs" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Glyphs/Ciphers */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             TeleOp Glyphs and Ciphers
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={glyphsCiphers}
               margin={{
                 top: 5,
@@ -125,24 +113,22 @@ const SeasonInsights1718 = (props: IProps) => {
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Avg Glyphs" />
               <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Avg Ciphers" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* End Relics */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             End Game Relics
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={endRelics}
               margin={{
                 top: 5,
@@ -160,24 +146,22 @@ const SeasonInsights1718 = (props: IProps) => {
               <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Avg Relic 2" />
               <Line type="monotone" dataKey="y3" stroke="#F44336" name="Avg Relic 3" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Relics Standing */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             End Game Relics Standing
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={percentStanding}
               margin={{
                 top: 5,
@@ -193,24 +177,22 @@ const SeasonInsights1718 = (props: IProps) => {
               <Legend />
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Percent Standing" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* End Balanced */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             End Game Balanced
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={balanced}
               margin={{
                 top: 5,
@@ -226,7 +208,7 @@ const SeasonInsights1718 = (props: IProps) => {
               <Legend />
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Avg Balanced" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
       </Grid>
     </>

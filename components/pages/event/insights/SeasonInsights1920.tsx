@@ -1,15 +1,7 @@
 import SkystoneInsights from '@the-orange-alliance/api/lib/cjs/models/game-specifics/1920/SkystoneInsights';
 import { Grid, Typography } from '@mui/material';
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import ChartContainer from '@/components/ui/chart-container';
 import { getWeekShort } from '@/lib/utils/common';
 import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import { insightsGraphColors as colors } from '@/constants';
@@ -78,19 +70,17 @@ const SeasonInsights1920 = (props: IProps) => {
       <Grid container spacing={4} justifyContent="center">
         {/* Auto Stones */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Autonomous Stones
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={autoStones}
               margin={{
                 top: 5,
@@ -113,24 +103,22 @@ const SeasonInsights1920 = (props: IProps) => {
               <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Avg Stones Delivered" />
               <Line type="monotone" dataKey="y3" stroke="#F44336" name="Avg Stones Placed" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Robot Parking */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Autonomous Movement
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={robotAuton}
               margin={{
                 top: 5,
@@ -152,24 +140,22 @@ const SeasonInsights1920 = (props: IProps) => {
                 name="Percent Robots Navigated"
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Foundation */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Foundation
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={foundation}
               margin={{
                 top: 5,
@@ -196,24 +182,22 @@ const SeasonInsights1920 = (props: IProps) => {
                 name="Percent Foundations Repositioned"
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Tele Stones */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             TeleOp Stones
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={teleStones}
               margin={{
                 top: 5,
@@ -231,24 +215,22 @@ const SeasonInsights1920 = (props: IProps) => {
               <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Avg Delivered" />
               <Line type="monotone" dataKey="y3" stroke="#F44336" name="Avg Placed" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* End Capping */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             End Game Capping
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={averageCapLevel}
               margin={{
                 top: 5,
@@ -264,24 +246,22 @@ const SeasonInsights1920 = (props: IProps) => {
               <Legend />
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Avg Cap Level" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* End Balanced */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             End Game Bonus
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={bonuses}
               margin={{
                 top: 5,
@@ -299,24 +279,22 @@ const SeasonInsights1920 = (props: IProps) => {
               <Line type="monotone" dataKey="y1" stroke={colors[1]} name="Avg Cap Bonus" />
               <Line type="monotone" dataKey="y3" stroke="#F44336" name="Avg Level Bonus" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* End Parked */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             End Game Parking
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={percentParked}
               margin={{
                 top: 5,
@@ -332,7 +310,7 @@ const SeasonInsights1920 = (props: IProps) => {
               <Legend />
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Percent Parked" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
       </Grid>
     </>

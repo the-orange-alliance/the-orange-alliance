@@ -1,15 +1,7 @@
 import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import { Grid, Typography } from '@mui/material';
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import ChartContainer from '@/components/ui/chart-container';
 import { getWeekShort } from '@/lib/utils/common';
 import SeasonInsights2223 from './SeasonInsights2223';
 import SeasonInsights2122 from './SeasonInsights2122';
@@ -19,6 +11,8 @@ import SeasonInsights1819 from './SeasonInsights1819';
 import SeasonInsights1718 from './SeasonInsights1718';
 import { insightsGraphColors as colors } from '@/constants';
 
+const seasonSpecificKeys = ['2223', '2122', '2021', '1920', '1819', '1718'];
+
 interface IProps {
   insights: { [key: string]: Insights };
   seasonKey: string;
@@ -26,6 +20,8 @@ interface IProps {
 
 const InsightsTab = (props: IProps) => {
   const { insights, seasonKey } = props;
+
+  const hasSeasonSpecific = seasonSpecificKeys.includes(seasonKey);
 
   const matchScoresData = [];
   const winMarginData = [];
@@ -55,19 +51,17 @@ const InsightsTab = (props: IProps) => {
       <Grid container spacing={4} justifyContent="center">
         {/* Match Scores */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Average Match Scores
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={matchScoresData}
               margin={{
                 top: 5,
@@ -96,24 +90,22 @@ const InsightsTab = (props: IProps) => {
                 isAnimationActive={false}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Win Margin */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Average Win Margin
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={winMarginData}
               margin={{
                 top: 5,
@@ -135,24 +127,22 @@ const InsightsTab = (props: IProps) => {
                 isAnimationActive={false}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Penalties */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Average Match Penalties
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={avgPenaltiesData}
               margin={{
                 top: 5,
@@ -181,19 +171,22 @@ const InsightsTab = (props: IProps) => {
                 isAnimationActive={false}
               />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
       </Grid>
-      <Typography variant="h5" align="center" sx={{ marginTop: 4 }}>
-        <b>Season Specific</b>
-      </Typography>
-      {/* Season Specific */}
-      {seasonKey === '2223' && <SeasonInsights2223 insights={insights} />}
-      {seasonKey === '2122' && <SeasonInsights2122 insights={insights} />}
-      {seasonKey === '2021' && <SeasonInsights2021 insights={insights} />}
-      {seasonKey === '1920' && <SeasonInsights1920 insights={insights} />}
-      {seasonKey === '1819' && <SeasonInsights1819 insights={insights} />}
-      {seasonKey === '1718' && <SeasonInsights1718 insights={insights} />}
+      {hasSeasonSpecific && (
+        <>
+          <Typography variant="h5" align="center" sx={{ marginTop: 4 }}>
+            <b>Season Specific</b>
+          </Typography>
+          {seasonKey === '2223' && <SeasonInsights2223 insights={insights} />}
+          {seasonKey === '2122' && <SeasonInsights2122 insights={insights} />}
+          {seasonKey === '2021' && <SeasonInsights2021 insights={insights} />}
+          {seasonKey === '1920' && <SeasonInsights1920 insights={insights} />}
+          {seasonKey === '1819' && <SeasonInsights1819 insights={insights} />}
+          {seasonKey === '1718' && <SeasonInsights1718 insights={insights} />}
+        </>
+      )}
     </>
   );
 };

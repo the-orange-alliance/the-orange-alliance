@@ -1,15 +1,7 @@
 import RoverRuckusInsights from '@the-orange-alliance/api/lib/cjs/models/game-specifics/1819/RoverRuckusInsights';
 import { Grid, Typography } from '@mui/material';
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import ChartContainer from '@/components/ui/chart-container';
 import { getWeekShort } from '@/lib/utils/common';
 import { Insights } from '@the-orange-alliance/api/lib/cjs/models';
 import { insightsGraphColors as colors } from '@/constants';
@@ -64,19 +56,17 @@ const SeasonInsights1819 = (props: IProps) => {
       <Grid container spacing={4} justifyContent="center">
         {/* Auto Landing */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Autonomous Landing
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={landing}
               margin={{
                 top: 5,
@@ -92,24 +82,22 @@ const SeasonInsights1819 = (props: IProps) => {
               <Legend />
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Percent Landed" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Sample/Claiming */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Autonomous Sample/Claiming
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={sampleClaim}
               margin={{
                 top: 5,
@@ -126,24 +114,22 @@ const SeasonInsights1819 = (props: IProps) => {
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Percent Sampled" />
               <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Percent Claimed" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Parking */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             Autonomous Parking
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={parking}
               margin={{
                 top: 5,
@@ -159,24 +145,22 @@ const SeasonInsights1819 = (props: IProps) => {
               <Legend />
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Percent Parked" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* Tele Scoring */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             TeleOp Gold, Silver, and Depot
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={teleAvg}
               margin={{
                 top: 5,
@@ -194,24 +178,22 @@ const SeasonInsights1819 = (props: IProps) => {
               <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Avg Silver" />
               <Line type="monotone" dataKey="y3" stroke="#F44336" name="Avg Depot Minerals" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
 
         {/* End Parking */}
         <Grid
-          style={{ maxHeight: '300px' }}
           size={{
-            sm: 12,
-            md: 6
+            xs: 12,
+            md: 6,
+            xl: 4
           }}
         >
           <Typography variant="h6" align="center">
             End Game Parking
           </Typography>
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer>
             <LineChart
-              width={400}
-              height={300}
               data={endNav}
               margin={{
                 top: 5,
@@ -228,7 +210,7 @@ const SeasonInsights1819 = (props: IProps) => {
               <Line type="monotone" dataKey="y1" stroke={colors[0]} name="Percent Latched" />
               <Line type="monotone" dataKey="y2" stroke={colors[1]} name="Percent Parked" />
             </LineChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </Grid>
       </Grid>
     </>
