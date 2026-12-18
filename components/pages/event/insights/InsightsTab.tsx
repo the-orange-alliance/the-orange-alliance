@@ -166,7 +166,7 @@ const InsightsTab = (props: IProps) => {
               <Line
                 type="monotone"
                 dataKey="y2"
-                stroke={colors[0]}
+                stroke={colors[1]}
                 name="Avg Minor Penalties"
                 isAnimationActive={false}
               />

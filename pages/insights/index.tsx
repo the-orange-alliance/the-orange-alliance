@@ -20,7 +20,7 @@ const InsightsPage: NextPage<IRawInsightsProps> = props => {
   const isSmall = useMediaQuery(theme.breakpoints.down('md'));
   const { seasons } = useAppContext();
   const [currentTab, setCurrentTab] = useState<number>(0);
-  const { elimsMultiTeam, combo, qualsMultiTeam, qualsSingleTeam, seasonKey } =
+  const { elimsMultiTeam, combo, qualsMultiTeam, qualsSingleTeam, seasonKey, unavailable } =
     parseInsightsProps(props);
 
   const selectedSeason = seasons.find(s => s.seasonKey === seasonKey);
@@ -35,30 +35,36 @@ const InsightsPage: NextPage<IRawInsightsProps> = props => {
 
       <FiltersCard forceReload={true} />
 
-      <Card sx={{ margin: 2, marginTop: 5 }}>
-        <Tabs
-          variant={isSmall ? 'scrollable' : 'fullWidth'}
-          scrollButtons="auto"
-          allowScrollButtonsMobile
-          value={currentTab}
-          onChange={(_, newValue) => setCurrentTab(newValue)}
-        >
-          <Tab label="Qualification" value={0} />
-          <Tab label="Elimination" value={1} />
+      {unavailable ? (
+        <Typography align="center" sx={{ my: 6 }}>
+          {t('no_data.insights')}
+        </Typography>
+      ) : (
+        <Card sx={{ margin: 2, marginTop: 5 }}>
+          <Tabs
+            variant={isSmall ? 'scrollable' : 'fullWidth'}
+            scrollButtons="auto"
+            allowScrollButtonsMobile
+            value={currentTab}
+            onChange={(_, newValue) => setCurrentTab(newValue)}
+          >
+            <Tab label="Qualification" value={0} />
+            <Tab label="Elimination" value={1} />
 
-          {(seasonKey === '2021' || seasonKey === '2122' || seasonKey === '2223') && [
-            <Tab key="stq" label="Single-Team Qualification" value={2} />,
-            <Tab key="combo" label="Combined Qualification" value={3} />
-          ]}
-        </Tabs>
+            {(seasonKey === '2021' || seasonKey === '2122' || seasonKey === '2223') && [
+              <Tab key="stq" label="Single-Team Qualification" value={2} />,
+              <Tab key="combo" label="Combined Qualification" value={3} />
+            ]}
+          </Tabs>
 
-        <Box sx={{ marginTop: 2, pb: 6 }}>
-          {currentTab === 0 && <InsightsTab insights={qualsMultiTeam} seasonKey={seasonKey} />}
-          {currentTab === 1 && <InsightsTab insights={elimsMultiTeam} seasonKey={seasonKey} />}
-          {currentTab === 2 && <InsightsTab insights={qualsSingleTeam} seasonKey={seasonKey} />}
-          {currentTab === 3 && <InsightsTab insights={combo} seasonKey={seasonKey} />}
-        </Box>
-      </Card>
+          <Box sx={{ marginTop: 2, pb: 6 }}>
+            {currentTab === 0 && <InsightsTab insights={qualsMultiTeam} seasonKey={seasonKey} />}
+            {currentTab === 1 && <InsightsTab insights={elimsMultiTeam} seasonKey={seasonKey} />}
+            {currentTab === 2 && <InsightsTab insights={qualsSingleTeam} seasonKey={seasonKey} />}
+            {currentTab === 3 && <InsightsTab insights={combo} seasonKey={seasonKey} />}
+          </Box>
+        </Card>
+      )}
     </>
   );
 };

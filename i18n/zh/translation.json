@@ -439,6 +439,7 @@
     "events_for_season_long": "这个队伍没有在这个赛季中进行过任何的比赛<br/>尝试使用上面的选项来切换赛季或区域",
     "events_filter": "没有符合过滤条件的活动",
     "events_filter_long": "尝试使用上面的选项来切换赛季或区域",
-    "match_breakdown": "没有找到比分详解"
+    "match_breakdown": "没有找到比分详解",
+    "insights": "没有数据洞察"
   }
 }

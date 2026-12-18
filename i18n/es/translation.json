@@ -439,6 +439,7 @@
     "events_for_season_long": "Este equipo aún no ha jugado en ningún evento esta temporada.<br/>Intenta cambiar la temporada usando el selector de arriba.",
     "events_filter": "No se han encontrado eventos para este filtro",
     "events_filter_long": "Intente cambiar la temporada o la región con los selectores anteriores.",
-    "match_breakdown": "No se ha encontrado ningún desglose de coincidencias"
+    "match_breakdown": "No se ha encontrado ningún desglose de coincidencias",
+    "insights": "Sin análisis"
   }
 }
